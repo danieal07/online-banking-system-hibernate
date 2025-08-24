@@ -40,9 +40,11 @@ class Create_Account {
 
         // Generate a unique account number
         String generatedAccountNumber;
+        Create_Account find;
         do {
             generatedAccountNumber = generateNumericPassword(10);
-        } while ( generatedAccountNumber ==null); // Keep generating if it exists
+           find=session.find(Create_Account.class, generatedAccountNumber);
+        } while (find !=null); // Keep generating if it exists
 
         this.account_number = generatedAccountNumber;
 
